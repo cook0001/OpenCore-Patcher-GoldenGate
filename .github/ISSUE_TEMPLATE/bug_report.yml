@@ -1,184 +1,56 @@
-name: Bug Report
-description: File a bug report
-labels: [bug]
+name: Bug report
+description: Report a macOS 27 Golden Gate x86_64 bring-up, boot, or patcher issue
+title: "[Bug]: "
+labels: ["bug"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for taking the time to fill out this bug report!
   - type: dropdown
-    id: machine
+    id: stage
     attributes:
-      label: Machine Model
-      description: What model was being patched?
+      label: Bring-up stage
       options:
-        - MacBook5,1
-        - MacBook5,2
-        - MacBook6,1
-        - MacBook7,1
-        - MacBook8,1
-        - MacBookAir2,1
-        - MacBookAir3,1
-        - MacBookAir3,2
-        - MacBookAir4,1
-        - MacBookAir4,2
-        - MacBookAir5,1
-        - MacBookAir5,2
-        - MacBookAir6,1
-        - MacBookAir6,2
-        - MacBookPro4,1
-        - MacBookPro5,1
-        - MacBookPro5,2
-        - MacBookPro5,3
-        - MacBookPro5,4
-        - MacBookPro5,5
-        - MacBookPro6,1
-        - MacBookPro6,2
-        - MacBookPro7,1
-        - MacBookPro8,1
-        - MacBookPro8,2
-        - MacBookPro8,3
-        - MacBookPro9,1
-        - MacBookPro9,2
-        - MacBookPro10,1
-        - MacBookPro10,2
-        - MacBookPro11,1
-        - MacBookPro11,2
-        - MacBookPro11,3
-        - Macmini3,1
-        - Macmini4,1
-        - Macmini5,1
-        - Macmini5,2
-        - Macmini5,3
-        - Macmini6,1
-        - Macmini6,2
-        - iMac7,1
-        - iMac8,1
-        - iMac9,1
-        - iMac10,1
-        - iMac11,1
-        - iMac11,2
-        - iMac11,3
-        - iMac12,1
-        - iMac12,2
-        - iMac13,1
-        - iMac13,2
-        - iMac13,3
-        - iMac14,1
-        - iMac14,2
-        - iMac14,3
-        - iMac14,4
-        - iMac15,1
-        - MacPro3,1
-        - MacPro4,1
-        - MacPro5,1
-        - Xserve2,1
-        - Xserve3,1
-        - Other/Non-Applicable
+        - OpenCore EFI build / kext injection
+        - Kernel / Darwin 27 boot & panic
+        - DSC / dyld shared cache / Userspace
+        - Graphics / Metal / WindowServer
+        - Root patching / System volume
+        - Other
     validations:
       required: true
-  - type: dropdown
-    id: version
+
+  - type: input
+    id: target
     attributes:
-      label: Application Version
-      description: What build version of our software are you running?
-      options:
-        - Latest Build (nightly)
-        - Latest Release
+      label: Target Mac model or VM / KVM configuration
+      placeholder: "e.g. Bare-metal MacPro6,1 (D500) or KVM/QEMU x86_64"
     validations:
       required: true
-  - type: dropdown
-    id: variant
+
+  - type: input
+    id: build
     attributes:
-      label: Application Variant
-      description: What variant of our software are you running?
-      options:
-        - GUI (Graphical User Interface)
-        - CLI (Command Line Interface)
-        - Other/Non-Applicable
+      label: macOS 27 (Golden Gate) build and repo commit
+      placeholder: "e.g. 26B131 / macOS 27.2.1, commit SHA"
     validations:
       required: true
-  - type: dropdown
-    id: verify-previously-reported
-    attributes:
-      label: Have you verified whether this issue has been opened before? If no, your issue will be closed
-      description: If no, your issue will be closed. We'd appreciate it if users check with Github Issue's search before filing (https://github.com/dortania/OpenCore-Legacy-Patcher/issues?q=is%3Aissue)
-      multiple: true
-      options:
-        - 'true'
-        - 'false'
-    validations:
-      required: true
-  - type: dropdown
-    id: verify-guide
-    attributes:
-      label: Have you verified whether this issue is covered in our guide? ie. Troubleshooting and Legacy Acceleration pages
-      description: If no, your issue will be closed. We'd appreciate it if users check with Guide before filing (https://dortania.github.io/OpenCore-Legacy-Patcher/)
-      multiple: true
-      options:
-        - 'true'
-        - 'false'
-    validations:
-      required: true
-  - type: dropdown
-    id: used-forums
-    attributes:
-      label: Have you already verified this is a patcher bug and not a macOS bug/user error on our discord servers?
-      description: If no, please do not use issues for this. We'd appreciate it if users check discuss with others before filing. Issues are for valid patcher issues only, not for personal troubleshooting secessions.
-      multiple: true
-      options:
-        - 'true'
-        - 'false'
-    validations:
-      required: true
-  - type: dropdown
-    id: 3rd-party-application
-    attributes:
-      label: Is this issue with a 3rd party application?
-      description: If yes, please move discussions onto forums. We're unable to dedicate time to working on every single application that may be broken in macOS. Only file issues if you have a fix you'd like to add to our project
-      multiple: true
-      options:
-        - 'true'
-        - 'false'
-    validations:
-      required: true
-  - type: dropdown
-    id: os-version
-    attributes:
-      label: What versions of macOS are you seeing the problem on?
-      multiple: true
-      options:
-        - macOS 12, Monterey
-        - macOS 11, Big Sur
-        - macOS 10.15, Catalina
-        - macOS 10.14, Mojave
-        - macOS 10.13, High Sierra
-        - macOS 10.12, Sierra
-        - macOS 10.11, El Capitan
-        - Other/Non-Applicable
-    validations:
-      required: true
-  - type: dropdown
-    id: where-issue
-    attributes:
-      label: Where does this issue happen?
-      multiple: true
-      options:
-        - Between booting macOS and Login Screen
-        - Within macOS (Before Logging in)
-        - Within macOS (After Logging in)
-        - Other/Non-Applicable
-    validations:
-      required: true
+
   - type: textarea
-    id: what-happened
+    id: summary
     attributes:
-      label: What is the Issue?
-      description: Additionally, explain what you expected to happen?
-      value: "Please clearly explain the issue"
+      label: What happened?
+      description: Describe the boot stall, panic, or patch failure and expected behavior.
     validations:
       required: true
+
   - type: textarea
-    id: extra-info
+    id: repro
     attributes:
-      label: What steps have you taken to troubleshoot this? Please include messages from Discord, logs, and screenshots.
+      label: Boot arguments and steps to reproduce
+      description: Include `boot-args`, SMBIOS, KDK/DSC setup, and steps to reproduce.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Serial, verbose boot, or panic logs
+      render: text

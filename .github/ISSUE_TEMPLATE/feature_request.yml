@@ -1,0 +1,20 @@
+name: Feature request
+description: Propose a bring-up patch, hardware target, or tooling improvement for Golden Gate
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Target hardware or bring-up problem
+      description: Describe the Mac model, subsystem, or Darwin 27 blocker.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach or technical notes
+      description: Outline the proposed patch, kext, or helper script behavior.
+    validations:
+      required: true

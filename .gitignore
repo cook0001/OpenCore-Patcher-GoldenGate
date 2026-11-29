@@ -41,3 +41,4 @@ __pycache__/
 /.x86_64_venv
 *afdesign~lock~
 /AGENTS.md
+/docs/references/

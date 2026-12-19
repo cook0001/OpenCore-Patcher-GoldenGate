@@ -1,3 +1,4 @@
+BRONZE_MIN_MACOS ?= 26.0
 DD_INSTALL_NAME := /System/Library/PrivateFrameworks/DynamicDesktop.framework/Versions/A/DynamicDesktop
 WAA_INSTALL_NAME := /System/Library/PrivateFrameworks/WallpaperAerialAssets.framework/Versions/A/WallpaperAerialAssets
 BRONZE_IMPOSTOR_INSTALL_NAME := /System/Library/Extensions/AMDMTLBronzeDriver.bundle/Contents/MacOS/impostor.dylib
@@ -31,7 +32,7 @@ $(WAA_TARGET): WallpaperAerialAssets.swift
 
 $(BRONZE_STANDALONE_TARGET): gg_bronze_metal_bridge.m
 	@mkdir -p build
-	clang -arch x86_64 -mmacosx-version-min=26.0 -fobjc-arc -O2 -Wall -Wextra -Werror \
+	clang -arch x86_64 -mmacosx-version-min=$(BRONZE_MIN_MACOS) -fobjc-arc -O2 -Wall -Wextra -Werror \
 		-DGG_RB_SELFTEST -dynamiclib \
 		-framework Foundation -framework Metal -framework IOSurface \
 		-o $@ $<
@@ -49,7 +50,7 @@ bronze-test: $(BRONZE_TEST_TARGET)
 bronze-impostor: gg_bronze_metal_bridge.m
 	@test -n "$(IMPOSTOR_ORIG)" || { echo "Set IMPOSTOR_ORIG=/path/to/impostor_orig.dylib" >&2; exit 1; }
 	@mkdir -p build
-	clang -arch x86_64 -mmacosx-version-min=26.0 -fobjc-arc -O2 -Wall -Wextra -Werror -dynamiclib \
+	clang -arch x86_64 -mmacosx-version-min=$(BRONZE_MIN_MACOS) -fobjc-arc -O2 -Wall -Wextra -Werror -dynamiclib \
 		-install_name $(BRONZE_IMPOSTOR_INSTALL_NAME) \
 		-Wl,-reexport_library,$(IMPOSTOR_ORIG) \
 		-Wl,-reexport_framework,IOKit \

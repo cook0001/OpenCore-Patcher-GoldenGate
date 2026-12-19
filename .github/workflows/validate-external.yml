@@ -9,10 +9,18 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-external-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     name: Validate
     runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - name: Install Python
@@ -24,5 +32,16 @@ jobs:
         run: python3 -m pip install -r requirements.txt
       - name: Run Unit Tests
         run: python3 -m unittest discover -s tests -v
+      - name: Validate Boot Script & Compatibility Shims
+        run: |
+          set -euo pipefail
+          sh -n tools/goldengate/gg_boot_patch.sh
+          SDK_MAJOR="$(xcrun --show-sdk-version | cut -d. -f1)"
+          make -C tools/goldengate/compat_shims clean all BRONZE_MIN_MACOS="${SDK_MAJOR}.0"
+          test -f tools/goldengate/compat_shims/build/DynamicDesktop
+          test -f tools/goldengate/compat_shims/build/WallpaperAerialAssets
+          test -f tools/goldengate/compat_shims/build/gg_bronze_metal_bridge_standalone.dylib
+          test -x tools/goldengate/compat_shims/build/test_bronze_metal_bridge
+          make -C tools/goldengate/compat_shims clean
       - name: Validate
         run: python3 OpenCore-Patcher-GUI.command --validate

@@ -1,0 +1,14 @@
+# Require maintainer review for agent policy files, OCLP/Golden Gate code, shims, payloads, CI, and tests.
+/AGENTS.md @cook0001
+/CLAUDE.md @cook0001
+/.github/ @cook0001
+/opencore_legacy_patcher/ @cook0001
+/tools/ @cook0001
+/ci_tooling/ @cook0001
+/payloads/ @cook0001
+/tests/ @cook0001
+/Build-Project.command @cook0001
+/OpenCore-Patcher-GUI.command @cook0001
+/OpenCore-Patcher-GUI.spec @cook0001
+/requirements.txt @cook0001
+/.gitignore @cook0001

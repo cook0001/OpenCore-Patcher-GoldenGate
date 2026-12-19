@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install Python
+        # zizmor: ignore[cache-poisoning] read-only validation workflow; publishes no release artifacts
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'

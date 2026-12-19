@@ -3,6 +3,7 @@ name: Needs Logs Instructions
 on:
   issues:
     types: [labeled]
+  # zizmor: ignore[dangerous-triggers] label-only static comment; never checks out PR code
   pull_request_target:
     types: [labeled]
 
